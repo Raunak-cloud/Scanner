@@ -1,0 +1,9 @@
+#!/bin/bash
+# Simple wrapper for scanner.py
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Activate virtual environment and run scanner
+source "$SCRIPT_DIR/venv/bin/activate"
+python "$SCRIPT_DIR/scanner.py" scan "$@"

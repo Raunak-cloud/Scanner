@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Scan Report - https://www.tohmeal.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header .meta {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .executive-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card.critical {
+            background: #fee;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .stat-card.high {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+        }
+
+        .stat-card.medium {
+            background: #fff9e6;
+            border-left: 4px solid #f1c40f;
+        }
+
+        .stat-card.low {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+
+        .stat-card.info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            font-size: 1.1em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vulnerability-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .vulnerability-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .vulnerability-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .vulnerability-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        .severity-badge.critical {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .severity-badge.high {
+            background: #f39c12;
+            color: white;
+        }
+
+        .severity-badge.medium {
+            background: #f1c40f;
+            color: #333;
+        }
+
+        .severity-badge.low {
+            background: #4caf50;
+            color: white;
+        }
+
+        .vulnerability-details {
+            margin-top: 10px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .vulnerability-details h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .cvss-score {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .cvss-score.critical {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .cvss-score.high {
+            background: #f39c12;
+            color: white;
+        }
+
+        .cvss-score.medium {
+            background: #f1c40f;
+            color: #333;
+        }
+
+        .cvss-score.low {
+            background: #4caf50;
+            color: white;
+        }
+
+        .remediation {
+            background: #e8f5e9;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .remediation h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        .crawl-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .crawl-stat {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .crawl-stat .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .crawl-stat .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Security Scan Report</h1>
+            <div class="meta">
+                <p><strong>Target:</strong> https://www.tohmeal.com</p>
+                <p><strong>Scan Date:</strong> 2026-02-04T14:41:07.341656</p>
+                <p><strong>Generated by:</strong> SecScanner v2.0</p>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>Executive Summary</h2>
+            <div class="executive-summary">
+                <div class="stat-card info">
+                    <div class="label">Total Findings</div>
+                    <div class="number">7</div>
+                </div>
+                <div class="stat-card critical">
+                    <div class="label">Critical</div>
+                    <div class="number">0</div>
+                </div>
+                <div class="stat-card high">
+                    <div class="label">High</div>
+                    <div class="number">1</div>
+                </div>
+                <div class="stat-card medium">
+                    <div class="label">Medium</div>
+                    <div class="number">5</div>
+                </div>
+                <div class="stat-card low">
+                    <div class="label">Low</div>
+                    <div class="number">1</div>
+                </div>
+            </div>
+
+            
+            <h3 style="margin-top: 30px; color: #667eea;">Discovery Statistics</h3>
+            <div class="crawl-stats">
+                <div class="crawl-stat">
+                    <div class="value">18</div>
+                    <div class="label">URLs Discovered</div>
+                </div>
+                <div class="crawl-stat">
+                    <div class="value">1</div>
+                    <div class="label">Forms Found</div>
+                </div>
+                <div class="crawl-stat">
+                    <div class="value">0</div>
+                    <div class="label">Parameters</div>
+                </div>
+            </div>
+            
+        </div>
+
+        
+        <div class="section">
+            <h2>Vulnerability Details</h2>
+            <table class="vulnerability-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Severity</th>
+                        <th>CVSS</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>1</td>
+                        <td><span class="severity-badge medium">MEDIUM</span></td>
+                        <td><span class="cvss-score medium">5.3</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>Missing - vulnerable to clickjacking</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>X-Frame-Options</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>2</td>
+                        <td><span class="severity-badge medium">MEDIUM</span></td>
+                        <td><span class="cvss-score medium">5.3</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>Missing - vulnerable to MIME sniffing</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>X-Content-Type-Options</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>3</td>
+                        <td><span class="severity-badge high">HIGH</span></td>
+                        <td><span class="cvss-score medium">6.5</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>CSP not set - vulnerable to XSS</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>Content-Security-Policy</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>4</td>
+                        <td><span class="severity-badge medium">MEDIUM</span></td>
+                        <td><span class="cvss-score medium">5.3</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>Missing - XSS protection disabled</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>X-XSS-Protection</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>5</td>
+                        <td><span class="severity-badge medium">MEDIUM</span></td>
+                        <td><span class="cvss-score medium">5.3</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>Missing - referrer information may leak</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>Referrer-Policy</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>6</td>
+                        <td><span class="severity-badge medium">MEDIUM</span></td>
+                        <td><span class="cvss-score medium">5.3</span></td>
+                        <td><strong>Security Headers</strong></td>
+                        <td>Missing - browser features not restricted</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>header:</strong> <code>Permissions-Policy</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Implement all recommended security headers: Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, X-XSS-Protection, and Referrer-Policy. Configure headers with secure values.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>7</td>
+                        <td><span class="severity-badge low">LOW</span></td>
+                        <td><span class="cvss-score low">3.7</span></td>
+                        <td><strong>Information Disclosure</strong></td>
+                        <td>Server version disclosed: Vercel</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <div class="vulnerability-details">
+                                
+                                <h4>Technical Details</h4>
+                                <ul>
+                                    
+                                    <li><strong>server:</strong> <code>Vercel</code></li>
+                                    
+                                </ul>
+                                
+
+                                
+                                <div class="remediation">
+                                    <h4>Remediation</h4>
+                                    <p>Remove or restrict access to sensitive files (.env, .git, config files). Disable directory listing. Remove server version headers. Implement proper error handling without exposing internal details. Use robots.txt and security.txt appropriately.</p>
+                                </div>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+        </div>
+        
+
+        <footer>
+            <p>This report was generated by SecScanner - Professional Security Testing Tool</p>
+            <p><strong>Disclaimer:</strong> This tool is for authorized security testing only.</p>
+        </footer>
+    </div>
+</body>
+</html>
